@@ -1,0 +1,292 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", system-ui;
+}
+
+body {
+  height: 100vh;
+  background: #000;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.app {
+  width: 96%;
+  height: 92vh;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  background: linear-gradient(145deg, #050505, #0b0b0b);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 0 40px rgba(0, 255, 255, 0.05);
+}
+
+.sidebar {
+  padding: 20px;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar h2 {
+  margin-bottom: 15px;
+  color: #0ff;
+}
+
+.search,
+.filter {
+  background: #111;
+  border: none;
+  padding: 10px;
+  color: #fff;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  outline: none;
+}
+
+.playlist {
+  list-style: none;
+  margin-top: 10px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.playlist li {
+  padding: 12px;
+  margin-bottom: 6px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+  background: #0d0d0d;
+}
+
+.playlist li:hover {
+  background: #141414;
+}
+
+.playlist li.active {
+  background: linear-gradient(90deg, #0ff, #09f);
+  color: #000;
+  font-weight: bold;
+}
+
+.player {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.album {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #0ff, #09f);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 25px;
+  animation: spin 8s linear infinite;
+  animation-play-state: paused;
+}
+
+.album.playing {
+  animation-play-state: running;
+}
+
+.album span {
+  font-size: 48px;
+  color: #000;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.track-info {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.track-info h1 {
+  font-size: 26px;
+}
+
+.track-info p {
+  color: #aaa;
+}
+
+.controls {
+  display: flex;
+  gap: 25px;
+  margin: 20px 0;
+}
+
+.controls button {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #111;
+  border: 2px solid #0ff;
+  color: #0ff;
+  font-size: 22px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.controls button:hover {
+  background: #0ff;
+  color: #000;
+}
+
+.progress-wrap {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress {
+  flex: 1;
+}
+
+.volume {
+  width: 100%;
+  margin-top: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  height: 5px;
+  background: #222;
+  border-radius: 10px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  background: #0ff;
+  border-radius: 50%;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: #0ff;
+  border-radius: 10px;
+}
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .app {
+    grid-template-columns: 260px 1fr;
+  }
+
+  .album {
+    width: 180px;
+    height: 180px;
+  }
+
+  .controls button {
+    width: 55px;
+    height: 55px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  body {
+    align-items: flex-start;
+    padding: 10px;
+  }
+
+  .app {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    height: auto;
+    min-height: 100vh;
+    border-radius: 14px;
+  }
+
+  .sidebar {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 15px;
+  }
+
+  .playlist {
+    max-height: 220px;
+  }
+
+  .player {
+    padding: 20px;
+  }
+
+  .album {
+    width: 160px;
+    height: 160px;
+    margin-bottom: 20px;
+  }
+
+  .track-info h1 {
+    font-size: 20px;
+  }
+
+  .controls {
+    gap: 15px;
+  }
+
+  .controls button {
+    width: 50px;
+    height: 50px;
+    font-size: 18px;
+  }
+
+  .progress-wrap span {
+    font-size: 12px;
+  }
+}
+
+/* Small Phones */
+@media (max-width: 480px) {
+  .album {
+    width: 130px;
+    height: 130px;
+  }
+
+  .controls {
+    gap: 10px;
+  }
+
+  .controls button {
+    width: 45px;
+    height: 45px;
+    font-size: 16px;
+  }
+
+  .track-info h1 {
+    font-size: 18px;
+  }
+
+  .track-info p {
+    font-size: 13px;
+  }
+
+  .volume span {
+    font-size: 14px;
+  }
+}
