@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BOOK LIBRARY</title>
+<link rel="stylesheet" href="style.css">
+  </head>
+
+  <body>
+    <div class="sidebar">
+      <h2>📚 My Library</h2>
+      <button onclick="toggleDarkMode()">🌙 Toggle Dark Mode</button>
+      <button onclick="showHistory()">📜 Borrow History</button>
+    </div>
+
+    <div class="main">
+      <div class="cards">
+        <div class="card">
+          <h3>Total Books</h3>
+          <p id="totalBooks">0</p>
+        </div>
+        <div class="card">
+          <h3>Borrowed</h3>
+          <p id="borrowedBooks">0</p>
+        </div>
+        <div class="card">
+          <h3>Available</h3>
+          <p id="availableBooks">0</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <input id="title" placeholder="Title" />
+        <input id="author" placeholder="Author" />
+        <input id="category" placeholder="Category" />
+        <button class="action" onclick="addBook()">Add Book</button>
+        <input id="search" placeholder="Search..." />
+        <select id="filterCategory"></select>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="bookList"></tbody>
+      </table>
+    </div>
+
+    <div class="modal" id="historyModal">
+      <div class="modal-content">
+        <h3>Borrow History</h3>
+        <ul id="historyList"></ul>
+        <button class="action" onclick="closeHistory()">Close</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
