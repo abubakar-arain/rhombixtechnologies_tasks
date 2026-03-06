@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ink & Insight</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Work+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="blog.css">
+
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="container nav-container">
+        <div class="logo">
+          <h1>Ink & Insight</h1>
+          <div class="logo-underline"></div>
+        </div>
+        <div class="nav-menu">
+          <a class="nav-link active" data-page="home">Home</a>
+          <a class="nav-link" data-page="categories">Categories</a>
+          <a class="nav-link" data-page="about">About</a>
+          <a class="nav-link admin-link" data-page="admin">
+            <i class="fas fa-lock"></i> Admin
+          </a>
+        </div>
+        <div class="search-container">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search articles..."
+          />
+          <i class="fas fa-search"></i>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="hero-text">
+          <span class="hero-label">Featured Story</span>
+          <h1 class="hero-title">Discover Stories That Matter</h1>
+          <p class="hero-description">
+            Curated thoughts, ideas, and narratives from creative minds around
+            the world
+          </p>
+          <button class="btn-primary hero-btn">Explore Articles</button>
+        </div>
+      </div>
+      <div class="scroll-indicator">
+        <div class="scroll-line"></div>
+        <span>Scroll</span>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="container">
+        <!-- Category Filter -->
+        <div class="category-filter">
+          <button class="category-btn active" data-category="all">
+            All Stories
+          </button>
+          <button class="category-btn" data-category="technology">
+            Technology
+          </button>
+          <button class="category-btn" data-category="design">Design</button>
+          <button class="category-btn" data-category="lifestyle">
+            Lifestyle
+          </button>
+          <button class="category-btn" data-category="business">
+            Business
+          </button>
+          <button class="category-btn" data-category="travel">Travel</button>
+        </div>
+
+        <!-- Blog Grid -->
+        <div class="blog-grid" id="blogGrid">
+          <!-- Blog posts will be dynamically inserted here -->
+        </div>
+      </div>
+    </main>
+
+    <!-- Single Post View -->
+    <div class="post-view" id="postView" style="display: none">
+      <div class="post-header">
+        <button class="back-btn" id="backBtn">
+          <i class="fas fa-arrow-left"></i> Back to articles
+        </button>
+      </div>
+      <article class="post-content">
+        <div class="post-meta-top">
+          <span class="post-category" id="postCategory"></span>
+          <span class="post-date" id="postDate"></span>
+        </div>
+        <h1 class="post-title" id="postTitle"></h1>
+        <div class="post-author">
+          <img src="" alt="" id="postAuthorImg" class="author-img" />
+          <div>
+            <span class="author-name" id="postAuthor"></span>
+            <span class="reading-time" id="postReadTime"></span>
+          </div>
+        </div>
+        <img src="" alt="" id="postImage" class="post-featured-image" />
+        <div class="post-body" id="postBody"></div>
+
+        <!-- Tags -->
+        <div class="post-tags" id="postTags"></div>
+
+        <!-- Comments Section -->
+        <div class="comments-section">
+          <h3>Comments <span id="commentCount">(0)</span></h3>
+          <div class="comment-form">
+            <input type="text" id="commentName" placeholder="Your name" />
+            <textarea
+              id="commentText"
+              placeholder="Share your thoughts..."
+              rows="4"
+            ></textarea>
+            <button class="btn-primary" id="submitComment">Post Comment</button>
+          </div>
+          <div class="comments-list" id="commentsList"></div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel" style="display: none">
+      <!-- Login Screen -->
+      <div class="admin-login" id="adminLogin">
+        <div class="login-container">
+          <h2>Admin Login</h2>
+          <p>Enter credentials to access the dashboard</p>
+          <form id="loginForm">
+            <div class="form-group">
+              <label>Username</label>
+              <input
+                type="text"
+                id="adminUsername"
+                placeholder="admin"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <input
+                type="password"
+                id="adminPassword"
+                placeholder="••••••••"
+                required
+              />
+            </div>
+            <button type="submit" class="btn-primary">Sign In</button>
+          </form>
+          <button class="back-btn" id="backToHome" style="margin-top: 20px">
+            <i class="fas fa-arrow-left"></i> Back to blog
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Dashboard -->
+      <div class="admin-dashboard" id="adminDashboard" style="display: none">
+        <div class="admin-sidebar">
+          <div class="admin-logo">
+            <h2>Admin Panel</h2>
+          </div>
+          <nav class="admin-nav">
+            <a class="admin-nav-link active" data-section="posts">
+              <i class="fas fa-file-alt"></i> Posts
+            </a>
+            <a class="admin-nav-link" data-section="new-post">
+              <i class="fas fa-plus"></i> New Post
+            </a>
+            <a class="admin-nav-link" data-section="comments">
+              <i class="fas fa-comments"></i> Comments
+            </a>
+            <a class="admin-nav-link" data-section="stats">
+              <i class="fas fa-chart-bar"></i> Statistics
+            </a>
+          </nav>
+          <button class="btn-logout" id="logoutBtn">
+            <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+        </div>
+
+        <div class="admin-content">
+          <!-- Posts Management -->
+          <div class="admin-section active" id="postsSection">
+            <div class="section-header">
+              <h2>Manage Posts</h2>
+            </div>
+            <div class="posts-table">
+              <table id="postsTable">
+                <thead>
+                  <tr>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Comments</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="postsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- New/Edit Post -->
+          <div class="admin-section" id="new-postSection">
+            <div class="section-header">
+              <h2 id="postFormTitle">Create New Post</h2>
+            </div>
+            <form id="postForm" class="post-form">
+              <input type="hidden" id="editPostId" />
+              <div class="form-group">
+                <label>Title</label>
+                <input
+                  type="text"
+                  id="postTitleInput"
+                  placeholder="Enter post title"
+                  required
+                />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Category</label>
+                  <select id="postCategoryInput" required>
+                    <option value="">Select category</option>
+                    <option value="technology">Technology</option>
+                    <option value="design">Design</option>
+                    <option value="lifestyle">Lifestyle</option>
+                    <option value="business">Business</option>
+                    <option value="travel">Travel</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Author</label>
+                  <input
+                    type="text"
+                    id="postAuthorInput"
+                    placeholder="Author name"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Featured Image URL</label>
+                <input
+                  type="url"
+                  id="postImageInput"
+                  placeholder="https://example.com/image.jpg"
+                />
+              </div>
+              <div class="form-group">
+                <label>Excerpt</label>
+                <textarea
+                  id="postExcerptInput"
+                  rows="3"
+                  placeholder="Brief description..."
+                  required
+                ></textarea>
+              </div>
+              <div class="form-group">
+                <label>Content</label>
+                <div class="editor-toolbar">
+                  <button type="button" class="editor-btn" data-command="bold">
+                    <i class="fas fa-bold"></i>
+                  </button>
+                  <button
+                    type="button"
+                    class="editor-btn"
+                    data-command="italic"
+                  >
+                    <i class="fas fa-italic"></i>
+                  </button>
+                  <button
+                    type="button"
+                    class="editor-btn"
+                    data-command="underline"
+                  >
+                    <i class="fas fa-underline"></i>
+                  </button>
+                  <button
+                    type="button"
+                    class="editor-btn"
+                    data-command="insertUnorderedList"
+                  >
+                    <i class="fas fa-list-ul"></i>
+                  </button>
+                  <button
+                    type="button"
+                    class="editor-btn"
+                    data-command="insertOrderedList"
+                  >
+                    <i class="fas fa-list-ol"></i>
+                  </button>
+                  <button
+                    type="button"
+                    class="editor-btn"
+                    data-command="createLink"
+                  >
+                    <i class="fas fa-link"></i>
+                  </button>
+                </div>
+                <div
+                  id="postContentEditor"
+                  class="content-editor"
+                  contenteditable="true"
+                >
+                  <p>Start writing your post content here...</p>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Tags (comma separated)</label>
+                <input
+                  type="text"
+                  id="postTagsInput"
+                  placeholder="technology, innovation, future"
+                />
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn-primary">Publish Post</button>
+                <button type="button" class="btn-secondary" id="cancelEdit">
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Comments Management -->
+          <div class="admin-section" id="commentsSection">
+            <div class="section-header">
+              <h2>Manage Comments</h2>
+            </div>
+            <div class="comments-table" id="adminCommentsTable"></div>
+          </div>
+
+          <!-- Statistics -->
+          <div class="admin-section" id="statsSection">
+            <div class="section-header">
+              <h2>Statistics</h2>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-card">
+                <i class="fas fa-file-alt"></i>
+                <h3 id="totalPosts">0</h3>
+                <p>Total Posts</p>
+              </div>
+              <div class="stat-card">
+                <i class="fas fa-comments"></i>
+                <h3 id="totalComments">0</h3>
+                <p>Total Comments</p>
+              </div>
+              <div class="stat-card">
+                <i class="fas fa-tags"></i>
+                <h3 id="totalCategories">5</h3>
+                <p>Categories</p>
+              </div>
+              <div class="stat-card">
+                <i class="fas fa-eye"></i>
+                <h3 id="totalViews">0</h3>
+                <p>Total Views</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Ink & Insight</h3>
+            <p>
+              A platform for creative minds to share ideas, stories, and
+              perspectives.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h4>Categories</h4>
+            <ul>
+              <li><a href="#">Technology</a></li>
+              <li><a href="#">Design</a></li>
+              <li><a href="#">Lifestyle</a></li>
+              <li><a href="#">Business</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Follow Us</h4>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 Ink & Insight. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+  <script src="sample_data.js"></script>
+  <script src="blog.js"></script>
+</html>
